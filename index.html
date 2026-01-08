@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel de Usuario - Ceduca Bolivia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    header img {
+      width: 60px;
+      height: auto;
+    }
+    header h1 {
+      font-size: 1.6rem;
+      flex-grow: 1;
+    }
+    .container {
+      display: flex;
+      flex-grow: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    nav.sidebar {
+      background-color: #0d6efd;
+      width: 220px;
+      min-width: 220px;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    nav.sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 25px;
+      font-size: 1rem;
+      border-left: 5px solid transparent;
+      transition: background-color 0.3s, border-left-color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    nav.sidebar a:hover,
+    nav.sidebar a.active {
+      background-color: #0056b3;
+      border-left-color: #ffc107;
+    }
+    main.content {
+      flex-grow: 1;
+      background: white;
+      padding: 25px;
+      overflow-y: auto;
+      border-left: 1px solid #ddd;
+    }
+    main.content h2 {
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+    .card {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+    .card ul li {
+      margin-bottom: 8px;
+      padding-left: 12px;
+      position: relative;
+      font-size: 1rem;
+    }
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #007bff;
+      font-weight: bold;
+    }
+    .logout-btn {
+      display: inline-block;
+      background-color: #dc3545;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+      margin-top: 15px;
+      cursor: pointer;
+      border: none;
+    }
+    .logout-btn:hover {
+      background-color: #a71d2a;
+    }
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      nav.sidebar {
+        width: 100%;
+        min-width: 0;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      nav.sidebar a {
+        flex-grow: 1;
+        text-align: center;
+        padding: 12px 10px;
+        font-size: 0.9rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+      }
+      nav.sidebar a:hover,
+      nav.sidebar a.active {
+        border-bottom-color: #ffc107;
+        background-color: #0040c3;
+      }
+      main.content {
+        border-left: none;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Logo_CEDUCA_.png" alt="Logo CEDUCA" />
+    <h1>Panel del Estudiante</h1>
+  </header>
+
+  <div class="container">
+    <nav class="sidebar">
+      <a href="#" class="active" data-section="welcome">🏠 Inicio</a>
+      <a href="#" data-section="courses">📚 Cursos</a>
+      <a href="#" data-section="tasks">📝 Tareas</a>
+      <a href="#" data-section="profile">👤 Perfil</a>
+      <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
+    </nav>
+
+    <main class="content">
+      <section id="welcome" class="section active">
+        <h2>¡Bienvenido, estudiante!</h2>
+        <div class="card">
+          <p>Este es tu panel principal donde podrás acceder a tus cursos, revisar tareas y actualizar tu perfil.</p>
+        </div>
+      </section>
+
+      <section id="courses" class="section" style="display:none;">
+        <h2>📚 Cursos Activos</h2>
+        <div class="card">
+          <ul>
+            <li>Matemáticas - Nivel 2</li>
+            <li>Lenguaje y Comunicación</li>
+            <li>Historia de Bolivia</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tasks" class="section" style="display:none;">
+        <h2>📝 Próximas Tareas</h2>
+        <div class="card">
+          <ul>
+            <li>Ensayo de historia - <strong>21 de septiembre</strong></li>
+            <li>Ejercicios de matemáticas - <strong>22 de septiembre</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="profile" class="section" style="display:none;">
+        <h2>👤 Perfil</h2>
+        <div class="card" style="text-align:center; margin-bottom: 15px;">
+          <img id="profile-photo-display" src="" alt="Foto de perfil" style="max-width: 150px; max-height: 150px; border-radius: 50%; border: 2px solid #007bff;" />
+        </div>
+        <div class="card">
+          <form id="profile-form">
+            <div>
+              <label for="edit-username"><strong>Usuario:</strong></label><br />
+              <input type="text" id="edit-username" name="edit-username" required style="padding:6px; margin-top:4px; width: 100%; max-width: 250px;" />
+            </div>
+
+            <h3>Cambiar contraseña</h3>
+
+            <div style="margin-top: 10px;">
+              <label for="current-password">Contraseña actual:</label><br />
+              <input type="password" id="current-password" name="current-password" style="padding:6px; margin-top:4px; width: 100%; max-width: 250px;" />
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label for="new-password">Nueva contraseña:</label><br />
+              <input type="password" id="new-password" name="new-password" style="padding:6px; margin-top:4px; width: 100%; max-width: 250px;" />
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label for="confirm-password">Confirmar nueva contraseña:</label><br />
+              <input type="password" id="confirm-password" name="confirm-password" style="padding:6px; margin-top:4px; width: 100%; max-width: 250px;" />
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label for="profile-photo">Foto de perfil:</label><br />
+              <input type="file" id="profile-photo" accept="image/*" />
+              <br />
+              <img id="preview-photo" src="" alt="Vista previa" style="margin-top:10px; max-width: 150px; max-height: 150px; border-radius: 50%; display:none; border: 2px solid #007bff;" />
+            </div>
+
+            <button type="submit" style="margin-top: 15px; padding: 10px 20px; background:#007bff; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+              Guardar cambios
+            </button>
+
+            <p id="profile-message" style="margin-top: 12px; font-weight: bold;"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navegación entre secciones
+    const links = document.querySelectorAll('nav.sidebar a[data-section]');
+    const sections = document.querySelectorAll('main.content .section');
+
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.getAttribute('data-section');
+
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        sections.forEach(sec => sec.style.display = 'none');
+        document.getElementById(target).style.display = 'block';
+      });
+    });
+
+    // Simulación simple de usuarios en localStorage
+    // Solo si no hay usuarios, creamos uno de ejemplo:
+    if (!localStorage.getItem('usuarios')) {
+      const ejemploUsuarios = [
+        { usuario: 'estudiante', contrasena: '123456' }
+      ];
+      localStorage.setItem('usuarios', JSON.stringify(ejemploUsuarios));
+    }
+
+    // Usuario actual (index 0)
+    let currentUserIndex = 0;
+    let usuarios = JSON.parse(localStorage.getItem('usuarios'));
+    let currentUser = usuarios[currentUserIndex];
+
+    // Mostrar usuario en perfil y bienvenida
+    function actualizarUIUsuario() {
+      // En el perfil:
+      const usernameInput = document.getElementById('edit-username');
+      usernameInput.value = currentUser.usuario;
+
+      // En la bienvenida (si quieres mostrar nombre)
+      const welcomeSection = document.getElementById('welcome');
+      welcomeSection.querySelector('h2').textContent = `¡Bienvenido, ${currentUser.usuario}!`;
+    }
+
+    // Elementos para foto
+    const inputPhoto = document.getElementById('profile-photo');
+    const previewPhoto = document.getElementById('preview-photo');
+    const displayPhoto = document.getElementById('profile-photo-display');
+
+    // Cargar foto guardada al iniciar
+    function cargarFotoPerfil() {
+      const fotoGuardada = localStorage.getItem('fotoPerfil');
+      if (fotoGuardada) {
+        displayPhoto.src = fotoGuardada;
+      } else {
+        displayPhoto.src = 'https://via.placeholder.com/150?text=Sin+Foto'; // imagen por defecto
+      }
+      previewPhoto.style.display = 'none'; // ocultar preview al cargar
+    }
+
+    actualizarUIUsuario();
+    cargarFotoPerfil();
+
+    // Mostrar vista previa cuando seleccionan archivo
+    inputPhoto.addEventListener('change', () => {
+      const file = inputPhoto.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        previewPhoto.src = e.target.result;
+        previewPhoto.style.display = 'inline-block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Formulario perfil
+    const profileForm = document.getElementById('profile-form');
+    const messageP = document.getElementById('profile-message');
+
+    profileForm.addEventListener('submit', e => {
+      e.preventDefault();
+      messageP.textContent = '';
+      messageP.style.color = 'red';
+
+      const newUsername = document.getElementById('edit-username').value.trim();
+      const currentPasswordInput = document.getElementById('current-password').value;
+      const newPasswordInput = document.getElementById('new-password').value;
+      const confirmPasswordInput = document.getElementById('confirm-password').value;
+
+      if (!newUsername) {
+        messageP.textContent = 'El usuario no puede estar vacío.';
+        return;
+      }
+
+      if (newUsername !== currentUser.usuario) {
+        if (usuarios.some((u, i) => u.usuario === newUsername && i !== currentUserIndex)) {
+          messageP.textContent = 'El nombre de usuario ya está en uso.';
+          return;
+        }
+      }
+
+      // Cambiar contraseña solo si hay datos en alguno de los campos
+      if (currentPasswordInput || newPasswordInput || confirmPasswordInput) {
+        if (currentPasswordInput !== currentUser.contrasena) {
+          messageP.textContent = 'Contraseña actual incorrecta.';
+          return;
+        }
+        if (newPasswordInput.length < 6) {
+          messageP.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+          return;
+        }
+        if (newPasswordInput !== confirmPasswordInput) {
+          messageP.textContent = 'La nueva contraseña y la confirmación no coinciden.';
+          return;
+        }
+        currentUser.contrasena = newPasswordInput;
+      }
+
+      // Actualizar usuario
+      currentUser.usuario = newUsername;
+
+      // Guardar usuario en localStorage
+      usuarios[currentUserIndex] = currentUser;
+      localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+      // Guardar foto (si hay archivo seleccionado)
+      if (inputPhoto.files.length > 0) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const base64 = event.target.result;
+          localStorage.setItem('fotoPerfil', base64);
+          displayPhoto.src = base64;
+          previewPhoto.style.display = 'none';
+
+          // Actualizar UI usuario y mostrar mensaje éxito después de guardar foto
+          actualizarUIUsuario();
+          messageP.style.color = 'green';
+          messageP.textContent = 'Perfil actualizado correctamente.';
+        };
+        reader.readAsDataURL(inputPhoto.files[0]);
+      } else {
+        // Si no hay cambio de foto, solo mostrar mensaje de éxito
+        actualizarUIUsuario();
+        messageP.style.color = 'green';
+        messageP.textContent = 'Perfil actualizado correctamente.';
+      }
+
+      // Limpiar campos de contraseña y foto input
+      document.getElementById('current-password').value = '';
+      document.getElementById('new-password').value = '';
+      document.getElementById('confirm-password').value = '';
+      inputPhoto.value = '';
+    });
+
+    // Logout - solo limpia localStorage y redirige a index.html (simulación)
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      alert('Sesión cerrada. Redirigiendo al login...');
+      window.location.href = 'index.html'; // Cambia por la página de login real
+    });
+  </script>
+</body>
+</html>
